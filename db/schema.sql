@@ -22,6 +22,7 @@ CREATE TABLE IF NOT EXISTS tarife (
   hinweis text, quelle_link text,
   sicherheit text NOT NULL CHECK (sicherheit IN ('gefunden','teilweise / unsicher','nicht gefunden')),
   recherchiert text, bestaetigt boolean NOT NULL DEFAULT false);
+ALTER TABLE tarife ADD COLUMN IF NOT EXISTS land text;
 CREATE INDEX IF NOT EXISTS tarife_betreiber_idx ON tarife(betreiber_id);
 
 CREATE TABLE IF NOT EXISTS station_preise (
